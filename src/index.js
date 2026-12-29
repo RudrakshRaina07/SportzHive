@@ -4,6 +4,7 @@ import { db } from './db/db.js';
 import http from "http";
 import matchesRouter from "./routes/matches.route.js";
 import { attachWebsocketServer } from "./ws/server.js";
+import { securityMiddleware } from "./arcjet.js";
 
 const PORT = process.env.PORT || 8000;
 const HOST = process.env.HOST || '0.0.0.0'
@@ -16,6 +17,8 @@ app.use(express.json())
 app.get('/', (req, res) => {
     res.send("Welcome to express!!!")
 })
+
+app.use(securityMiddleware()); // Apply Arcjet security middleware to all routes
 
 app.use('/matches', matchesRouter);     
 
