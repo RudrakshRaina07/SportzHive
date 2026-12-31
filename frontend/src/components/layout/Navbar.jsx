@@ -21,12 +21,11 @@ function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-secondary
-                       border-b border-primary/30">
+<header className="sticky top-0 z-50 bg-secondary
+                   border-b border-primary/15 shadow-sm">
 
-      <nav className="max-w-7xl mx-auto px-5 lg:px-8
-                      h-18 flex items-center justify-between">
-
+<nav className="max-w-7xl mx-auto px-5 lg:px-8
+                h-18 flex items-center justify-between">
         {/* Logo */}
 
         <Link
@@ -34,73 +33,83 @@ function Navbar() {
           className="flex items-center gap-2"
           onClick={() => setIsOpen(false)}
         >
-          <Hexagon
-            size={32}
-            strokeWidth={2.5}
-            className="text-hover"
-          />
-
-          <h1 className="text-2xl font-extrabold tracking-tight">
-            Sportz<span className="text-hover">Hive</span>
-          </h1>
-        </Link>
+<Hexagon
+  size={32}
+  strokeWidth={2.5}
+  className="text-primary"
+/>
+<h1 className="text-2xl font-extrabold tracking-tight text-foreground">
+  Sportz<span className="text-primary">Hive</span>
+</h1>
+</Link>
 
         {/* Desktop Navigation */}
 
-        <div className="hidden md:flex items-center gap-8">
+<div className="hidden md:flex items-center gap-3">
 
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              className={({ isActive }) =>
-                `flex items-center gap-2 text-sm font-semibold
-                transition-colors duration-200
-                ${
-                  isActive
-                    ? "text-hover"
-                    : "text-muted hover:text-cream"
-                }`
-              }
-            >
-              {link.path === "/live" && (
-                <Radio size={17} className="text-live" />
-              )}
+  {navLinks.map((link) => (
+    <NavLink
+      key={link.path}
+      to={link.path}
+      className={({ isActive }) =>
+        `flex items-center gap-2 px-4 py-2 rounded-full
+         text-sm font-semibold transition-colors duration-200 active:scale-95
+         ${
+           isActive
+             ? "bg-primary text-white"
+             : "text-foreground hover:bg-white/40 hover:text-hover"
+         }`
+      }
+    >
+      {({ isActive }) => (
+        <>
+          {link.path === "/live" && (
+            <Radio
+              size={17}
+              className={isActive ? "text-white" : "text-live"}
+            />
+          )}
 
-              {link.name}
+          {link.name}
+        </>
+      )}
+    </NavLink>
+  ))}
 
-            </NavLink>
-          ))}
-
-        </div>
+</div>
 
         {/* Right Section */}
 
         <div className="flex items-center gap-5">
 
-          <NavLink
-            to="/favourites"
-            aria-label="Favourites"
-            onClick={() => setIsOpen(false)}
-            className={({ isActive }) =>
-              isActive
-                ? "text-hover"
-                : "text-muted hover:text-cream"
-            }
-          >
-            <Heart size={22} />
-          </NavLink>
+<NavLink
+  to="/favourites"
+  aria-label="Favourites"
+  onClick={() => setIsOpen(false)}
+  className={({ isActive }) =>
+    `p-2 rounded-full transition-colors duration-200
+     ${
+       isActive
+         ? "bg-primary text-white"
+         : "text-foreground hover:bg-white/40 hover:text-primary"
+     }`
+  }
+>
+  <Heart size={22} />
+</NavLink>
 
           {/* Mobile Menu Button */}
 
-          <button
-            className="md:hidden text-cream"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle navigation"
-            aria-expanded={isOpen}
-          >
-            {isOpen ? <X size={26} /> : <Menu size={26} />}
-          </button>
+ <button
+  className="md:hidden text-foreground p-2
+             rounded-full hover:bg-white/40
+             transition-colors duration-200"
+  onClick={() => setIsOpen(!isOpen)}
+  aria-label="Toggle navigation"
+  aria-expanded={isOpen}
+>
+  {isOpen ? <X size={26} /> : <Menu size={26} />}
+</button>
 
         </div>
 
@@ -108,28 +117,32 @@ function Navbar() {
 
       {/* Mobile Navigation */}
 
-      {isOpen && (
-        <div className="md:hidden flex flex-col gap-5
-                        px-6 py-5 bg-secondary
-                        border-t border-primary/30">
+{isOpen && (
+  <div className="md:hidden flex flex-col gap-2
+                  px-6 py-5 bg-secondary
+                  border-t border-primary/15">
 
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              onClick={() => setIsOpen(false)}
-              className={({ isActive }) =>
-                isActive
-                  ? "text-hover font-semibold"
-                  : "text-muted hover:text-cream"
-              }
-            >
-              {link.name}
-            </NavLink>
-          ))}
+    {navLinks.map((link) => (
+      <NavLink
+        key={link.path}
+        to={link.path}
+        onClick={() => setIsOpen(false)}
+        className={({ isActive }) =>
+          `px-4 py-3 rounded-xl font-semibold
+           transition-colors duration-200
+           ${
+             isActive
+               ? "bg-primary text-white"
+               : "text-foreground hover:bg-white/40"
+           }`
+        }
+      >
+        {link.name}
+      </NavLink>
+    ))}
 
-        </div>
-      )}
+  </div>
+)}
 
     </header>
   );
