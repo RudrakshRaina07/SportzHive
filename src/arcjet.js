@@ -12,7 +12,12 @@ export const httpArcjet = arcjetKey ?
         key: arcjetKey,
         rules: [
             shield({mode: arcjetMode}),
-            detectBot({mode: arcjetMode, allow: ['CATEGORY:SEARCH_ENGINE', 'CATEGORY:PREVIEW']}),
+            detectBot({mode: arcjetMode, allow: ['CATEGORY:SEARCH_ENGINE', 'CATEGORY:PREVIEW',
+                        ...(process.env.NODE_ENV === 'development'
+                        ? ['POSTMAN']
+                        : [])
+                ]
+            }),
             slidingWindow({mode: arcjetMode, interval: '10s', max: 50}),
         ]
     }) : null
@@ -29,25 +34,48 @@ export const wsArcjet = arcjetKey ?
 
 export function securityMiddleware() {
     return async (req, res, next) => {
-        if(!httpArcjet) {
+        if (!httpArcjet) {
             return next();
         }
-        
-        try{
+
+        try {
             const decision = await httpArcjet.protect(req);
 
-            if(decision.isDenied()){
-                if(decision.reason.isRateLimit()){
-                    return res.status(429).json({ error: "Too Many Requests" });
+            if (decision.isDenied()) {
+
+                if (decision.reason.isRateLimit()) {
+                    return res.status(429).json({
+                        error: "Too Many Requests"
+                    });
                 }
 
-                return res.status(403).json({ error: "Forbidden" });
+                if (decision.reason.isBot()) {
+                    console.log("Blocked bots:", decision.reason.denied);
+
+                    return res.status(403).json({
+                        error: "Bot detected"
+                    });
+                }
+
+                if (decision.reason.isShield()) {
+                    return res.status(403).json({
+                        error: "Blocked by Shield"
+                    });
+                }
+
+                return res.status(403).json({
+                    error: "Forbidden"
+                });
             }
-        }catch(err) {
+
+        } catch (err) {
             console.error('Arcjet middleware error:', err);
-            return res.status(503).json({ error: "Service Unavailable" });
+
+            return res.status(503).json({
+                error: "Service Unavailable"
+            });
         }
 
         next();
-    }
+    };
 }
