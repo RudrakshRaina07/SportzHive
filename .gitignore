@@ -124,3 +124,6 @@ dist
 
 # End of https://mrkandreev.name/snippets/gitignore-generator/#Node
 .neon
+
+# APM configuration
+apminsightnode.json

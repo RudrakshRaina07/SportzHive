@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6E6C37;
+  --color-secondary: #2C0708;
+
+  --color-background: #1C0506;
+  --color-card: #350D0E;
+  --color-hover: #A5A35C;
+
+  --color-cream: #F5F2E8;
+  --color-muted: #B8B3A2;
+
+  --color-live: #FF5252;
+  --color-success: #22C55E;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-cream);
+  font-family: Arial, sans-serif;
+}
+
+button {
+  cursor: pointer;
+}

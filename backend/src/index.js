@@ -1,3 +1,6 @@
+import AgentAPI from "apminsight";
+AgentAPI.config()
+
 import express from "express"
 import { sql } from 'drizzle-orm';
 import { db } from './db/db.js';
