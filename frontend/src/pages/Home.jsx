@@ -1,10 +1,7 @@
 import SportsFilter from "../components/matches/SportsFilter";
-import { useSports } from "../context/SportsContext";
+import MatchList from "../components/matches/MatchList";
 
 function Home() {
-
-  const { selectedSport } = useSports();
-
   return (
     <main className="max-w-7xl mx-auto px-5 lg:px-8 py-8">
 
@@ -19,9 +16,7 @@ function Home() {
 
       <SportsFilter />
 
-      <p className="mt-6 text-muted">
-        Selected Sport: {selectedSport}
-      </p>
+      <MatchList />
 
     </main>
   );
