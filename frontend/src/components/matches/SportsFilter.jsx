@@ -10,8 +10,10 @@ function SportsFilter() {
                     rounded-2xl shadow-sm p-3">
 
       <div
-        className="flex items-center gap-3 overflow-x-auto
-                   scroll-smooth py-1"
+        className="flex items-center gap-2 overflow-x-auto
+           no-scrollbar scroll-smooth py-1
+           lg:flex-wrap lg:justify-between"
+
         role="group"
         aria-label="Filter matches by sport"
       >
@@ -24,7 +26,7 @@ function SportsFilter() {
             onClick={() => setSelectedSport(sport.id)}
             aria-pressed={selectedSport === sport.id}
             className={`flex items-center justify-center gap-2
-                        px-5 py-3 rounded-xl whitespace-nowrap
+                        px-3 py-2.5 rounded-xl whitespace-nowrap
                         font-semibold text-sm shrink-0
                         transition-all duration-200 active:scale-95
                         ${

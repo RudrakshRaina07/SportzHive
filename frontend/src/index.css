@@ -38,3 +38,13 @@ button {
   background-color: var(--color-primary);
   color: white;
 }
+/* Hide scrollbar while preserving scrolling */
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
