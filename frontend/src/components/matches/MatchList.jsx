@@ -9,17 +9,6 @@ function MatchList() {
 
   const { selectedSport, matches, loading, error, fetchMatches } = useSports();
 
-  if (matches.length === 0) {
-    return (
-      <div className="mt-8">
-        <EmptyState
-          title="No matches available"
-          message="Check back later for upcoming matches."
-        />
-      </div>
-    );
-  }
-
   if (loading) {
     return (
       <section className="mt-8">
@@ -49,6 +38,17 @@ function MatchList() {
           title="Unable to load matches"
           message="We couldn't fetch the latest matches. Please try again in a moment."
           onRetry={fetchMatches}
+        />
+      </div>
+    );
+  }
+
+    if (matches.length === 0) {
+    return (
+      <div className="mt-8">
+        <EmptyState
+          title="No matches available"
+          message="Check back later for upcoming matches."
         />
       </div>
     );
@@ -89,7 +89,7 @@ function MatchList() {
             message="Try selecting another sport or match status."
           />
         </div>
-        
+
       ) : (
 
         /* Match Grid */
