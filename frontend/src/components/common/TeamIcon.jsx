@@ -1,11 +1,16 @@
+import { useState } from "react";
+
 function TeamIcon({ flag, icon, logo, name }) {
 
-  if (logo) {
+  const [imageError, setImageError] = useState(false);
+
+  if (logo && !imageError) {
     return (
       <img
         src={logo}
         alt={name}
-        className="w-8 h-8 object-contain"
+        onError={() => setImageError(true)}
+        className="w-9 h-9 object-contain shrink-0"
       />
     );
   }
@@ -13,7 +18,7 @@ function TeamIcon({ flag, icon, logo, name }) {
   if (flag) {
     return (
       <span
-        className={`fi fi-${flag} text-2xl rounded-sm`}
+        className={`fi fi-${flag} text-2xl rounded-sm shrink-0`}
         aria-hidden="true"
       />
     );

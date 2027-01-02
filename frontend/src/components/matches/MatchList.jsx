@@ -1,12 +1,26 @@
 import { Trophy } from "lucide-react";
-
-import { matches } from "../../data/matches";
 import { useSports } from "../../context/SportsContext";
 import MatchCard from "./MatchCard";
 
 function MatchList() {
 
-  const { selectedSport } = useSports();
+  const { selectedSport, matches, loading, error } = useSports();
+
+  if (loading) {
+    return (
+      <div className="mt-8 text-center text-muted">
+        Loading matches...
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="mt-8 text-center text-live">
+        {error}
+      </div>
+    );
+  }
 
   const filteredMatches =
     selectedSport === "all"
