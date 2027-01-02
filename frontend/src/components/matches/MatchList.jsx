@@ -1,23 +1,55 @@
 import { Trophy } from "lucide-react";
 import { useSports } from "../../context/SportsContext";
 import MatchCard from "./MatchCard";
+import MatchCardSkeleton from "./MatchCardSkeleton";
+import ErrorState from "../common/ErrorState";
+import EmptyState from "../common/EmptyState";
 
 function MatchList() {
 
-  const { selectedSport, matches, loading, error } = useSports();
+  const { selectedSport, matches, loading, error, fetchMatches } = useSports();
+
+  if (matches.length === 0) {
+    return (
+      <div className="mt-8">
+        <EmptyState
+          title="No matches available"
+          message="Check back later for upcoming matches."
+        />
+      </div>
+    );
+  }
 
   if (loading) {
     return (
-      <div className="mt-8 text-center text-muted">
-        Loading matches...
-      </div>
+      <section className="mt-8">
+
+        <p role="status" className="sr-only">
+          Loading matches...
+        </p>
+
+        <div
+          className="grid grid-cols-1 md:grid-cols-2
+                    lg:grid-cols-3 gap-6"
+          aria-busy="true"
+        >
+          {Array.from({ length: 6 }, (_, index) => (
+            <MatchCardSkeleton key={index} />
+          ))}
+        </div>
+
+      </section>
     );
   }
 
   if (error) {
     return (
-      <div className="mt-8 text-center text-live">
-        {error}
+      <div className="mt-8">
+        <ErrorState
+          title="Unable to load matches"
+          message="We couldn't fetch the latest matches. Please try again in a moment."
+          onRetry={fetchMatches}
+        />
       </div>
     );
   }
@@ -51,22 +83,13 @@ function MatchList() {
 
       {filteredMatches.length === 0 ? (
 
-        <div className="flex flex-col items-center
-                        justify-center bg-card rounded-2xl
-                        border border-border py-16 gap-3">
-
-          <Trophy size={45} className="text-muted" />
-
-          <h3 className="text-lg font-semibold text-foreground">
-            No matches available
-          </h3>
-
-          <p className="text-sm text-muted">
-            Try selecting another sport.
-          </p>
-
+        <div className="mt-8">
+          <EmptyState
+            title="No matches found"
+            message="Try selecting another sport or match status."
+          />
         </div>
-
+        
       ) : (
 
         /* Match Grid */
