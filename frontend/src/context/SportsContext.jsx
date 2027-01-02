@@ -3,9 +3,11 @@ import {
   useContext,
   useState,
   useEffect,
+  useCallback,
 } from "react";
 
 import { getMatches } from "../services/matchServices";
+import api from "../services/api";
 
 const SportsContext = createContext(null);
 
@@ -17,43 +19,29 @@ export function SportsProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
+  const fetchMatches = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError(null);
 
-    let ignore = false;
+      const response = await api.get("/matches");
 
-    async function fetchMatches() {
-      try {
-        setLoading(true);
-        setError(null);
+      setMatches(response.data.data);
+    } catch (err) {
+      console.error("Error fetching matches:", err);
 
-        const data = await getMatches();
-
-        if (!ignore) {
-          setMatches(data);
-        }
-
-      } catch (err) {
-        if (!ignore) {
-          setError(
-            err.response?.data?.error ||
-            "Failed to fetch matches"
-          );
-        }
-
-      } finally {
-        if (!ignore) {
-          setLoading(false);
-        }
-      }
+      setError(
+        err.response?.data?.message ||
+        "Failed to fetch matches."
+      );
+    } finally {
+      setLoading(false);
     }
-
-    fetchMatches();
-
-    return () => {
-      ignore = true;
-    };
-
   }, []);
+
+  useEffect(() => {
+    fetchMatches();
+  }, [fetchMatches]);
 
   return (
     <SportsContext.Provider
@@ -63,6 +51,7 @@ export function SportsProvider({ children }) {
         matches,
         loading,
         error,
+        fetchMatches,
       }}
     >
       {children}
